@@ -1,0 +1,63 @@
+name: Mod einreichen
+description: Deine Mod vorschlagen
+body:
+  - type: input
+    id: name
+    attributes:
+      label: "Name"
+    validations:
+      required: true
+  - type: dropdown
+    id: art
+    attributes:
+      label: "Kategorie"
+      options: [Cars, Maps, UI]
+    validations:
+      required: true
+  - type: dropdown
+    id: marke
+    attributes:
+      label: "Automarke"
+      options: [BMW, Mercedes, Audi, VW, Toyota, Ford, Andere]
+  - type: input
+    id: version
+    attributes:
+      label: "Mod-Version"
+    validations:
+      required: true
+  - type: input
+    id: bng
+    attributes:
+      label: "BeamNG-Version"
+    validations:
+      required: true
+  - type: input
+    id: groesse
+    attributes:
+      label: "Dateigröße"
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: "Beschreibung"
+    validations:
+      required: true
+  - type: textarea
+    id: bild
+    attributes:
+      label: "Bild (hier reinziehen)"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: "Download-Link"
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Rechte
+      options:
+        - label: Die Mod ist von mir oder ich darf sie teilen.
+          required: true

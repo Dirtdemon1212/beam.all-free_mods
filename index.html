@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beam.all-free_mods – Kostenlose BeamNG.drive Mods</title>
+<meta name="description" content="Kostenlose Mods für BeamNG.drive: Fahrzeuge, Maps und mehr.">
+<style>
+:root{--bg:#0d0f13;--card:#171b22;--line:#262c36;--text:#eef1f5;--muted:#99a3b3;--accent:#ff7a1a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;background:#0d0f13ee;border-bottom:1px solid var(--line);z-index:1}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+nav b{color:var(--accent)}
+.hero{text-align:center;padding:80px 20px;background:radial-gradient(circle at 50% 0,#ff7a1a33,transparent 65%)}
+h1{font-size:clamp(2rem,7vw,3.8rem);margin:0;overflow-wrap:anywhere}
+.hero p{color:var(--muted);font-size:1.15rem}
+.btn{display:inline-block;background:var(--accent);color:#111;font-weight:700;padding:11px 22px;border-radius:10px;text-decoration:none;border:0}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem}
+#filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+#filter button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer}
+#filter button.aktiv{background:var(--accent);color:#111;border-color:var(--accent)}
+#mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.mod:hover{transform:translateY(-4px);border-color:var(--accent)}
+.bild{aspect-ratio:16/9;background:linear-gradient(135deg,#2a313d,#151920) center/cover;display:grid;place-items:center;color:var(--muted)}
+.info{padding:16px;display:flex;flex-direction:column;flex:1}
+.info h3{margin:0}
+.info small{color:var(--accent)}
+.info p{color:var(--muted);flex:1}
+.info .btn{text-align:center}
+.info .bald{background:var(--line);color:var(--muted)}
+section{padding-top:50px}
+ol{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 44px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.9rem}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:44px 44px}
+nav{backdrop-filter:blur(10px)}
+.hero{padding:120px 20px 90px}
+h1{background:linear-gradient(90deg,#fff 30%,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
+h2{font-size:1.8rem}
+.btn{box-shadow:0 8px 24px #ff7a1a40;cursor:pointer}
+.info .bald{box-shadow:none;cursor:default}
+.mod:hover{box-shadow:0 18px 40px #0008}
+.vorteile{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.vorteile div,details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+details{margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+footer a{color:var(--accent)}
+section{scroll-margin-top:70px}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.leiste button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer}
+.leiste button.aktiv{background:var(--accent);color:#111;border-color:var(--accent)}
+#mods{display:block}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.schnee{position:fixed;top:-20px;pointer-events:none;z-index:5;color:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,105vh) rotate(360deg)}}
+.lichter{display:flex;justify-content:space-around;border-top:2px solid #2f5d3a}
+.lichter i{width:10px;height:15px;border-radius:50%;background:currentColor;box-shadow:0 0 14px 3px currentColor;color:#ff4d4d;animation:blink 1.4s infinite alternate}
+.lichter i:nth-child(3n){color:#ffd24d;animation-delay:.4s}.lichter i:nth-child(3n+1){color:#4dff88;animation-delay:.8s}
+@keyframes blink{to{opacity:.25}}
+.baeume{display:flex;justify-content:space-around;font-size:3.5rem;margin-top:40px}
+.baeume span{animation:wippen 3s ease-in-out infinite alternate}
+@keyframes wippen{to{transform:rotate(6deg) scale(1.08)}}
+.hero>*,.mod{animation:rein .7s both}
+@keyframes rein{from{opacity:0;translate:0 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.schnee{display:none}}
+body{overflow-x:clip}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>beam.all-free_mods</b><span><a href="#downloads">Mods</a><a href="#install">Installation</a></span></div></nav>
+<div class="lichter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="hero">
+  <h1>beam.all-free_mods</h1>
+  <p>Kostenlose Mods für BeamNG.drive</p>
+  <a class="btn" href="#downloads">Zu den Mods</a> <a class="btn" id="einreichen" href="#">Mod einreichen</a>
+</header>
+<main class="wrap">
+  <section class="vorteile">
+    <div><b>Kostenlos</b><br>Alle Downloads ohne Bezahlung.</div>
+    <div><b>Ohne Anmeldung</b><br>Einfach klicken und herunterladen.</div>
+    <div><b>Einfach installiert</b><br>Mit kurzer Anleitung.</div>
+  </section>
+  <section id="downloads">
+    <h2>Downloads</h2>
+    <input id="suche" type="search" placeholder="Mod suchen …">
+    <div id="filter" class="leiste"></div>
+    <b>Automarken</b>
+    <div id="marken" class="leiste"></div>
+    <div id="mods"></div>
+  </section>
+  <section id="install">
+    <h2>So installierst du eine Mod</h2>
+    <ol>
+      <li>Mod als ZIP herunterladen und <b>nicht entpacken</b>.</li>
+      <li>Im BeamNG-Launcher den Benutzerordner (User Folder) öffnen.</li>
+      <li>Die ZIP in den Unterordner <b>mods</b> legen.</li>
+      <li>Spiel starten und die Mod im Mod-Manager aktivieren.</li>
+    </ol>
+  </section>
+  <section id="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Die Mod taucht im Spiel nicht auf.</summary><p>Prüfe, ob die ZIP im Ordner mods liegt und im Mod-Manager aktiviert ist.</p></details>
+  </section>
+  <section id="impressum">
+<h2>Impressum</h2>
+<p>Ben<br>Deutschland<br>E-Mail: <a href="mailto:poncho-koala-magma@duck.com">poncho-koala-magma@duck.com</a></p>
+<h3>Datenschutz</h3>
+<p>Verantwortlich ist die oben genannte Person.</p>
+<p>Eingereichte Mods sind auf GitHub öffentlich sichtbar. Dateien werden zur Prüfung an VirusTotal übermittelt.</p>
+<p>Diese Website wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technische Daten wie die IP-Adresse.</p>
+  </section>
+</main>
+<div class="baeume" aria-hidden="true"><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span></div>
+<footer><a href="#impressum">Impressum &amp; Datenschutz</a></footer>
+<script>
+let mods = []; // kommt aus mods.json (über admin.html pflegen)
+const ARTEN = ["Cars", "Maps", "UI"];
+const MARKEN = ["BMW", "Mercedes", "Audi", "VW", "Toyota", "Ford"];
+const $ = id => document.getElementById(id);
+let art = "Alle", marke = "Alle";
+
+const karte = m => `
+  <article class="mod">
+    <div class="bild" ${m.bild ? `style="background-image:url('${encodeURI(m.bild)}')"` : ""}>${m.bild ? "" : "Kein Bild"}</div>
+    <div class="info">
+      <small>${[m.art, m.marke, "Version " + m.version, "BeamNG " + m.bng, m.groesse, m.datum].filter(Boolean).join(" · ")}</small>
+      <h3>${m.name}</h3>
+      <p>${m.text}</p>
+      <p>${m.vt ? `<a href="${m.vt.url}" target="_blank" rel="noopener" style="color:#4dff88">VirusTotal: ${m.vt.treffer} von ${m.vt.gesamt} melden etwas</a>` : "Nicht mit VirusTotal geprüft"}</p>
+      ${m.link ? `<a class="btn" href="${m.link}">Download</a>` : `<span class="btn bald">Bald verfügbar</span>`}
+    </div>
+  </article>`;
+
+function zeigen() {
+  const woerter = $("suche").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const liste = mods.filter(m => {
+    const inhalt = [m.name, m.text, m.art, m.marke].join(" ").toLowerCase();
+    return (art === "Alle" || m.art === art)
+      && (marke === "Alle" || m.marke === marke)
+      && woerter.every(w => inhalt.includes(w));
+  });
+  $("mods").innerHTML = ARTEN.map(a => {
+    const teil = liste.filter(m => m.art === a);
+    return teil.length ? `<h2>${a}</h2><div class="raster">${teil.map(karte).join("")}</div>` : "";
+  }).join("") || "<p>Keine Mods gefunden.</p>";
+  document.querySelectorAll("#filter button").forEach(b => b.classList.toggle("aktiv", b.textContent === art));
+  document.querySelectorAll("#marken button").forEach(b => b.classList.toggle("aktiv", b.textContent === marke));
+}
+
+function knoepfe(id, werte, klick) {
+  ["Alle", ...werte].forEach(w => {
+    const b = document.createElement("button");
+    b.textContent = w;
+    b.onclick = () => { klick(w); zeigen(); };
+    $(id).appendChild(b);
+  });
+}
+// Eine Marke zeigt nur Cars; Maps und UI setzen die Marke zurück.
+knoepfe("filter", ARTEN, w => { art = w; if (w !== "Cars") marke = "Alle"; });
+knoepfe("marken", MARKEN, w => { marke = w; if (w !== "Alle") art = "Cars"; });
+$("suche").addEventListener("input", zeigen);
+fetch("mods.json", {cache: "no-store"})
+  .then(r => r.json())
+  .then(d => { mods = d; zeigen(); })
+  .catch(() => { $("mods").textContent = "Mods konnten nicht geladen werden."; });
+const teile = location.pathname.split("/").filter(Boolean);
+$("einreichen").href = `https://github.com/${location.hostname.split(".")[0]}/${teile[0]}/issues/new?template=mod.yml`;
+for (let i = 0; i < 60; i++) {
+  const f = document.createElement("span");
+  f.className = "schnee"; f.textContent = "❄";
+  f.style.cssText = `left:${Math.random()*100}vw;font-size:${8+Math.random()*14}px;opacity:${.3+Math.random()*.6};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>

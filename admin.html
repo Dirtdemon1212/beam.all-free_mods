@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Mod hinzufügen</title>
+<style>body{background:#0d0f13;color:#eef1f5;font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:auto;padding:24px;color-scheme:dark}
+label{display:block;margin-top:12px}input,select,textarea,button{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #333b47;background:#171b22;color:#eef1f5;font:inherit}
+button{margin-top:20px;background:#ff7a1a;color:#111;font-weight:700}a{color:#ff7a1a}</style></head><body>
+<h1>Mod hinzufügen</h1>
+<p>Lade zuerst die ZIP unter „Releases“ hoch und kopiere ihren Link.</p>
+<form id="f">
+<label>GitHub-Benutzername<input id="user" required></label>
+<label>Repository<input id="repo" value="beam.all-free_mods" required></label>
+<label>GitHub-Token<input id="token" type="password" required></label>
+<label>Name der Mod<input id="name" required></label>
+<label>Kategorie<select id="art"><option>Cars</option><option>Maps</option><option>UI</option></select></label>
+<label>Automarke (nur Cars)<select id="marke"><option value="">–</option><option>BMW</option><option>Mercedes</option><option>Audi</option><option>VW</option><option>Toyota</option><option>Ford</option><option>Andere</option></select></label>
+<label>Mod-Version<input id="version" placeholder="1.0" required></label>
+<label>Für BeamNG-Version<input id="bng" required></label>
+<label>Dateigröße<input id="groesse" placeholder="1,2 GB" required></label>
+<label>Beschreibung<textarea id="text" rows="4" required></textarea></label>
+<label>Bild (JPG, PNG, WebP, max. 1 MB)<input id="bild" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<label>Download-Link<input id="link" type="url" pattern="https://github\.com/.+" required></label>
+<button id="go">Veröffentlichen</button>
+</form>
+<p id="status" role="status"></p>
+<p><a href="index.html">Zur Seite</a></p>
+<script>
+const $ = id => document.getElementById(id);
+const sauber = t => t.trim().replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const b64 = bytes => { let s = ""; for (const x of bytes) s += String.fromCharCode(x); return btoa(s); };
+
+async function api(pfad, daten) {
+  const r = await fetch(`https://api.github.com/repos/${$("user").value.trim()}/${$("repo").value.trim()}/contents/${pfad}`, {
+    method: daten ? "PUT" : "GET",
+    cache: "no-store",
+    headers: {Authorization: `Bearer ${$("token").value.trim()}`, Accept: "application/vnd.github+json"},
+    body: daten ? JSON.stringify(daten) : undefined
+  });
+  if (!r.ok) throw new Error(`GitHub-Fehler ${r.status}`);
+  return r.json();
+}
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const datei = $("bild").files[0];
+  if ($("art").value === "Cars" && !$("marke").value) return $("status").textContent = "Bitte eine Automarke wählen.";
+  if (datei.size > 1e6) return $("status").textContent = "Das Bild ist größer als 1 MB.";
+  $("go").disabled = true;
+  $("status").textContent = "Lade hoch …";
+  try {
+    const alt = await api("mods.json");
+    const liste = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(alt.content.replace(/\n/g, "")), c => c.charCodeAt(0))));
+    const bild = `bilder/${Date.now()}.${datei.type.split("/")[1]}`;
+    await api(bild, {message: "Bild hinzugefügt", content: b64(new Uint8Array(await datei.arrayBuffer()))});
+    const mod = {bild, art: $("art").value, marke: $("art").value === "Cars" ? $("marke").value : "", datum: new Date().toLocaleDateString("de-DE")};
+    for (const k of ["name", "version", "bng", "groesse", "text", "link"]) mod[k] = sauber($(k).value);
+    liste.unshift(mod);
+    await api("mods.json", {message: "Mod hinzugefügt", sha: alt.sha, content: b64(new TextEncoder().encode(JSON.stringify(liste, null, 2)))});
+    $("status").textContent = "Fertig! In ein paar Minuten ist die Mod online.";
+  } catch (err) {
+    $("status").textContent = "Hat nicht geklappt: " + err.message;
+  }
+  $("go").disabled = false;
+});
+</script></body></html>
